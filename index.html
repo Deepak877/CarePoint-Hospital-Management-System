@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePoint - Hospital Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>✚ CarePoint</h2>
+            <p>Hospital Management</p>
+
+            <nav>
+                <button onclick="showPage('dashboard')">Dashboard</button>
+                <button onclick="showPage('patients')">Patients</button>
+                <button onclick="showPage('doctors')">Doctors</button>
+                <button onclick="showPage('appointments')">Appointments</button>
+                <button onclick="showPage('billing')">Billing</button>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>Hospital Management System</h1>
+                <p>Welcome to CarePoint Administration</p>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="page active">
+
+                <h2>Dashboard</h2>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <h3>Total Patients</h3>
+                        <p id="patientCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Total Doctors</h3>
+                        <p id="doctorCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Appointments</h3>
+                        <p id="appointmentCount">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Patients -->
+            <section id="patients" class="page">
+
+                <h2>Patient Registration</h2>
+
+                <form id="patientForm">
+
+                    <input id="patientName" type="text"
+                        placeholder="Patient Name" required>
+
+                    <input id="patientAge" type="number"
+                        placeholder="Age" min="1" max="120" required>
+
+                    <select id="patientGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <input id="patientPhone" type="tel"
+                        placeholder="Phone Number"
+                        pattern="[0-9]{10}" required>
+
+                    <button type="submit">Register Patient</button>
+
+                </form>
+
+                <h3>Patient Records</h3>
+
+                <ul id="patientList"></ul>
+
+            </section>
+
+            <!-- Doctors -->
+            <section id="doctors" class="page">
+
+                <h2>Doctor Management</h2>
+
+                <form id="doctorForm">
+
+                    <input id="doctorName" type="text"
+                        placeholder="Doctor Name" required>
+
+                    <input id="specialization" type="text"
+                        placeholder="Specialization" required>
+
+                    <button type="submit">Add Doctor</button>
+
+                </form>
+
+                <h3>Doctor Records</h3>
+
+                <ul id="doctorList"></ul>
+
+            </section>
+
+            <!-- Appointments -->
+            <section id="appointments" class="page">
+
+                <h2>Appointment Booking</h2>
+
+                <form id="appointmentForm">
+
+                    <input id="appointmentPatient" type="text"
+                        placeholder="Patient Name" required>
+
+                    <input id="appointmentDoctor" type="text"
+                        placeholder="Doctor Name" required>
+
+                    <input id="appointmentDate" type="date" required>
+
+                    <button type="submit">Book Appointment</button>
+
+                </form>
+
+                <h3>Appointment Records</h3>
+
+                <ul id="appointmentList"></ul>
+
+            </section>
+
+            <!-- Billing -->
+            <section id="billing" class="page">
+
+                <h2>Billing Management</h2>
+
+                <form id="billingForm">
+
+                    <input id="billPatient" type="text"
+                        placeholder="Patient Name" required>
+
+                    <input id="billAmount" type="number"
+                        placeholder="Bill Amount" min="0" required>
+
+                    <button type="submit">Generate Bill</button>
+
+                </form>
+
+                <h3>Billing Records</h3>
+
+                <ul id="billingList"></ul>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
